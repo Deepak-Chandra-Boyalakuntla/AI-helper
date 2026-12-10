@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { apiRequest, getStoredToken, setStoredToken } from '../services/api';
+import { apiRequest, getStoredToken, getWebSocketUrl, setStoredToken } from '../services/api';
 import {
   listOfflineReports,
   loadUserPreferences,
@@ -241,8 +241,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setWsConnected(false);
       return;
     }
-    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-    const wsUrl = `${proto}://${window.location.host}/ws/events`;
+    const wsUrl = getWebSocketUrl('/ws/events');
     let ws: WebSocket | null = null;
     try {
       ws = new WebSocket(wsUrl);

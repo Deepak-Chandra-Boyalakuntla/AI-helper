@@ -71,6 +71,27 @@ npm.cmd run build
 
 ---
 
+## Vercel Deployment
+
+The repository is a monorepo. Keep the Vercel **Root Directory** empty, or set it to
+`frontend/` and redeploy.
+
+- If deploying from the repository root, the root `vercel.json` builds `frontend/`
+  and publishes `frontend/dist`.
+- If setting **Root Directory** to `frontend`, `frontend/vercel.json` supplies the
+  React Router fallback. Select **Vite** as the framework preset, and use:
+  - Build Command: `npm run build`
+  - Output Directory: `dist`
+
+The rewrites in these files send client-side routes such as `/map`, `/login`, and
+`/analytics` to `index.html`. The FastAPI backend must be deployed separately and
+its public URL configured as `VITE_API_BASE_URL` if frontend and backend are on
+different domains. Set this variable in Vercel's Environment Variables settings,
+for example `https://your-backend.example.com`. The frontend will use it for
+REST and WebSocket connections.
+
+---
+
 ## Integration Configuration Guide
 
 Copy `.env.example` to `backend/.env` (or root `.env`) to enable external providers:

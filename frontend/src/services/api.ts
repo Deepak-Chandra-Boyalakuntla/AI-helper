@@ -1,4 +1,19 @@
-const API_BASE = '';
+const API_BASE = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) || ''
+).replace(/\/$/, '');
+
+export function getWebSocketUrl(path: string): string {
+  if (API_BASE) {
+    const url = new URL(API_BASE);
+    url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+    url.pathname = `${url.pathname.replace(/\/$/, '')}${path}`;
+    url.search = '';
+    return url.toString();
+  }
+
+  const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+  return `${proto}://${window.location.host}${path}`;
+}
 
 export function getStoredToken(): string | null {
   return sessionStorage.getItem('resqnet_token');
